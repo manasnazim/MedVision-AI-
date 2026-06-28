@@ -1,7 +1,7 @@
 import Hero from '../components/Hero'
 import FeaturesSection from '../components/FeaturesSection'
 import HowItWorks from '../components/HowItWorks'
-import { Heart } from 'lucide-react'
+import { TriangleAlert } from 'lucide-react'
 
 export default function LandingPage() {
   return (
@@ -12,11 +12,9 @@ export default function LandingPage() {
       <footer className="footer">
         <div className="container">
           <p className="footer-text">
-            Built with <Heart size={14} style={{ display: 'inline', color: 'var(--danger)', verticalAlign: 'middle' }} /> for the Final Year Project
+            Disclaimer <TriangleAlert size={14} style={{ display: 'inline', color: 'var(--danger)', verticalAlign: 'middle' }} />:<br /> Medvision AI uses advanced AI algorithms for educational and research purposes. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the guidance of a qualified healthcare provider with any questions regarding a medical condition.
           </p>
-          <p className="footer-text" style={{ marginTop: '0.5rem', fontSize: '0.8rem' }}>
-            Bone Fracture Detection, Localization & Dual-Language Captioning CDSS
-          </p>
+          
           <div className="footer-links">
             <a href="#features">Features</a>
             <a href="#how-it-works">How It Works</a>
