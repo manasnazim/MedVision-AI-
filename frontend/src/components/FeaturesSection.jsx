@@ -30,7 +30,7 @@ const features = [
   {
     icon: <ShieldCheck size={28} />,
     title: 'Privacy First',
-    description: 'All processing is ephemeral — no patient data is stored. Images are processed in-memory and immediately discarded.'
+    description: 'All processing is ephemeral — no patient data is stored. Images are processed in-memory and immediately discarded except the logged in ones their previous records are saved and can only be acessed by them.'
   }
 ]
 
