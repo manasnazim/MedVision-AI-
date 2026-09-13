@@ -1,11 +1,14 @@
 import { useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Scan, AlertCircle, CheckCircle2, Loader2, ChevronRight } from 'lucide-react'
+import { Scan, CheckCircle2, Loader2, ChevronRight } from 'lucide-react'
 import UploadZone from '../components/UploadZone'
 import XRayViewer from '../components/XRayViewer'
 import ResultsPanel from '../components/ResultsPanel'
 import ReportPanel from '../components/ReportPanel'
 import ExportButton from '../components/ExportButton'
+import { useAuth } from '../context/useAuth'
+import { saveAnalysisRecord } from '../services/records'
+import { createReportPdf } from '../services/reportPdf'
 
 
 
@@ -28,6 +31,8 @@ export default function AnalysisDashboard() {
   const [results, setResults] = useState(null)
   const [report, setReport] = useState(null)
   const [boundingBoxes, setBoundingBoxes] = useState(null)
+  const [saveError, setSaveError] = useState('')
+  const { user } = useAuth()
 
   const handleFileSelect = useCallback((selectedFile) => {
     if (selectedFile) {
@@ -36,6 +41,7 @@ export default function AnalysisDashboard() {
       setResults(null)
       setReport(null)
       setBoundingBoxes(null)
+      setSaveError('')
       setProgress(0)
       setCurrentStep(0)
     } else {
@@ -89,6 +95,21 @@ export default function AnalysisDashboard() {
       await progressPromise
 
       // Scale bounding boxes based on image dimensions
+      const completeAnalysis = async (boxes) => {
+        setBoundingBoxes(boxes)
+        setResults(analysis)
+        setReport(report)
+        setIsProcessing(false)
+        try {
+          const analyzedAt = new Date()
+          const pdfBlob = createReportPdf({ fileName: file.name, analysis, report, generatedAt: analyzedAt })
+          await saveAnalysisRecord({ userId: user.uid, file, analysis, report, pdfBlob, analyzedAt: analyzedAt.toISOString() })
+        } catch (saveError) {
+          console.error('Error saving analysis record:', saveError)
+          setSaveError('Analysis completed, but the record could not be saved.')
+        }
+      }
+
       const img = new window.Image()
       img.onload = () => {
         const scaleX = img.naturalWidth / 500
@@ -101,19 +122,13 @@ export default function AnalysisDashboard() {
           label: d.label,
           confidence: d.confidence
         }))
-        setBoundingBoxes(boxes)
-        setResults(analysis)
-        setReport(report)
-        setIsProcessing(false)
+        void completeAnalysis(boxes)
       }
       img.onerror = () => {
         // Fallback if image loading fails
-        setBoundingBoxes(analysis.detections.map(d => ({
+        void completeAnalysis(analysis.detections.map(d => ({
           ...d.bbox, label: d.label, confidence: d.confidence
         })))
-        setResults(analysis)
-        setReport(report)
-        setIsProcessing(false)
       }
       img.src = imageUrl
     } catch (error) {
@@ -226,6 +241,7 @@ export default function AnalysisDashboard() {
 
           {/* Results */}
           <ResultsPanel results={results} />
+          {saveError && <p className="auth-error" role="alert">{saveError}</p>}
 
           {/* Export */}
           {results && (
