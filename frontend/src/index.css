@@ -244,11 +244,16 @@ a { color: inherit; text-decoration: none; }
 .records-grid { display: grid; gap: 1rem; margin-top: 1.5rem; text-align: left; }
 .record-card { display: flex; gap: 1rem; padding: 1rem; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: var(--glass); }
 .record-card img { width: 100px; height: 80px; object-fit: cover; border-radius: 6px; }
-.record-card h2 { font-size: 1rem; overflow-wrap: anywhere; }
 .record-card p { margin-top: .25rem; }
 .record-card small { color: var(--text-muted); }
-.record-download { display: inline-block; margin-top: .5rem; padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
-.record-download:disabled { opacity: .6; cursor: wait; }
+.record-status { font-weight: 700; }
+.record-status.fracture { color: var(--danger); }
+.record-status.clear { color: var(--success); }
+.record-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+.record-download, .record-delete { display: inline-flex; align-items: center; gap: .35rem; padding: 0; border: 0; background: transparent; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.record-download { color: var(--accent); }
+.record-delete { color: var(--danger); }
+.record-download:disabled, .record-delete:disabled { opacity: .6; cursor: wait; }
 
 /* ===== HERO ===== */
 .hero {

@@ -22,6 +22,51 @@ const processingSteps = [
   'Analysis complete!'
 ]
 
+function normalizeAiResponse(data) {
+  if (data.analysis && Array.isArray(data.analysis.detections)) {
+    return {
+      analysis: data.analysis,
+      report: data.report
+    }
+  }
+
+  const reportItems = Array.isArray(data.report) ? data.report : []
+  const detections = reportItems.map((item) => ({
+    label: item.class,
+    bodyPart: 'Detected region',
+    confidence: item.classifier_confidence,
+    bbox: {
+      x: item.bbox[0],
+      y: item.bbox[1],
+      width: item.bbox[2] - item.bbox[0],
+      height: item.bbox[3] - item.bbox[1]
+    }
+  }))
+
+  const findings = reportItems.map((item) => item.english_description)
+  const urduFindings = reportItems.map((item) => item.urdu_description)
+
+  return {
+    analysis: { detections },
+    report: {
+      english: {
+        summary: detections.length
+          ? `${detections.length} fracture region${detections.length > 1 ? 's' : ''} detected.`
+          : 'No fractures were detected in this image.',
+        findings,
+        recommendation: 'Please consult a qualified medical professional for clinical evaluation.'
+      },
+      urdu: {
+        summary: detections.length
+          ? `${detections.length} فریکچر کے حصے پائے گئے ہیں۔`
+          : 'اس تصویر میں کوئی فریکچر نہیں پایا گیا۔',
+        findings: urduFindings,
+        recommendation: 'طبی معائنے کے لیے کسی مستند طبی ماہر سے رجوع کریں۔'
+      }
+    }
+  }
+}
+
 export default function AnalysisDashboard() {
   const [file, setFile] = useState(null)
   const [imageUrl, setImageUrl] = useState(null)
@@ -89,7 +134,7 @@ export default function AnalysisDashboard() {
       }
 
       const data = await response.json()
-      const { analysis, report } = data
+      const { analysis, report } = normalizeAiResponse(data)
 
       // Wait for progress animation to finish before showing results
       await progressPromise
@@ -102,35 +147,35 @@ export default function AnalysisDashboard() {
         setIsProcessing(false)
         try {
           const analyzedAt = new Date()
-          const pdfBlob = createReportPdf({ fileName: file.name, analysis, report, generatedAt: analyzedAt })
-          await saveAnalysisRecord({ userId: user.uid, file, analysis, report, pdfBlob, analyzedAt: analyzedAt.toISOString() })
+          const pdfBlob = await createReportPdf({
+            fileName: file.name,
+            imageUrl,
+            analysis,
+            report,
+            generatedAt: analyzedAt,
+            userName: user?.displayName || user?.email || 'User',
+          })
+          await saveAnalysisRecord({
+            userId: user.uid,
+            userName: user?.displayName || user?.email || 'User',
+            file,
+            analysis,
+            report,
+            pdfBlob,
+            analyzedAt: analyzedAt.toISOString(),
+          })
         } catch (saveError) {
           console.error('Error saving analysis record:', saveError)
-          setSaveError('Analysis completed, but the record could not be saved.')
+          setSaveError(`Analysis completed, but the record could not be saved. ${saveError.message}`)
         }
       }
 
-      const img = new window.Image()
-      img.onload = () => {
-        const scaleX = img.naturalWidth / 500
-        const scaleY = img.naturalHeight / 500
-        const boxes = analysis.detections.map(d => ({
-          x: d.bbox.x * Math.min(scaleX, 1),
-          y: d.bbox.y * Math.min(scaleY, 1),
-          width: d.bbox.width * Math.min(scaleX, 1),
-          height: d.bbox.height * Math.min(scaleY, 1),
-          label: d.label,
-          confidence: d.confidence
-        }))
-        void completeAnalysis(boxes)
-      }
-      img.onerror = () => {
-        // Fallback if image loading fails
-        void completeAnalysis(analysis.detections.map(d => ({
-          ...d.bbox, label: d.label, confidence: d.confidence
-        })))
-      }
-      img.src = imageUrl
+      const boxes = analysis.detections.map(d => ({
+        ...d.bbox,
+        label: d.label,
+        confidence: d.confidence
+      }))
+      void completeAnalysis(boxes)
     } catch (error) {
       console.error('Error analyzing image:', error)
       alert(`Error: ${error.message}\n\nMake sure the backend server is running on http://localhost:5000`)
