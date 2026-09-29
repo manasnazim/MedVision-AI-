@@ -48,7 +48,7 @@ device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 MODEL_DIR = Path(__file__).resolve().parent
 
 print("Loading YOLOv8 Locator...")
-locator = YOLO(MODEL_DIR / "best (2).pt")
+locator = YOLO(MODEL_DIR / "best (3).pt")
 
 print("Loading DenseNet-121 Classifier...")
 densenet_model = models.densenet121(weights=None)
