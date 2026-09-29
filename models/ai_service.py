@@ -79,7 +79,7 @@ async def analyze_xray(file: UploadFile = File(...), padding: int = 15):
         img_rgb = cv2.cvtColor(img_cv, cv2.COLOR_BGR2RGB)
         h, w, _ = img_cv.shape
 
-        results = locator(img_cv, conf=0.1, iou=0.5, verbose=False)[0]
+        results = locator(img_cv, conf=0.01, iou=0.5, verbose=False)[0]
 
         if len(results.boxes) == 0:
             _, buffer = cv2.imencode('.jpg', img_cv)
