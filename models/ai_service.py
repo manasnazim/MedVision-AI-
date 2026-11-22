@@ -47,8 +47,8 @@ BILINGUAL_REPORT = {
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 MODEL_DIR = Path(__file__).resolve().parent
 
-print("Loading YOLOv8 Locator...")
-locator = YOLO(MODEL_DIR / "best (3).pt")
+print("Loading YOLO26 Locator...")
+locator = YOLO(MODEL_DIR / "YOLO26m_best.pt")
 
 print("Loading DenseNet-121 Classifier...")
 densenet_model = models.densenet121(weights=None)
@@ -79,7 +79,7 @@ async def analyze_xray(file: UploadFile = File(...), padding: int = 15):
         img_rgb = cv2.cvtColor(img_cv, cv2.COLOR_BGR2RGB)
         h, w, _ = img_cv.shape
 
-        results = locator(img_cv, conf=0.01, iou=0.5, verbose=False)[0]
+        results = locator(img_cv, conf=0.4, iou=0.3, verbose=False)[0]
 
         if len(results.boxes) == 0:
             _, buffer = cv2.imencode('.jpg', img_cv)
