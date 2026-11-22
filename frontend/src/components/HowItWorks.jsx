@@ -12,13 +12,13 @@ const steps = [
     number: '02',
     icon: <Cpu size={24} />,
     title: 'AI Detection & Localization',
-    description: 'Our YOLOv8 model scans the X-ray in real-time, detecting fracture regions and drawing precise bounding boxes around them.'
+    description: 'Our YOLOv26 model scans the X-ray in real-time, detecting fracture regions and drawing precise bounding boxes around them.'
   },
   {
     number: '03',
     icon: <FileSearch size={24} />,
     title: 'Classification & Analysis',
-    description: 'Each detected region is passed through our CNN classifier to determine the specific fracture sub-type with confidence scoring.'
+    description: 'Each detected region is passed through DenseNet classifier to determine the specific fracture sub-type with confidence scoring.'
   },
   {
     number: '04',

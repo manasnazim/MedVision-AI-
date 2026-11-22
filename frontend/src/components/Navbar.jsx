@@ -26,7 +26,7 @@ export default function Navbar() {
           </div>
           <div>
             <div className="navbar-logo-text">MedVision AI</div>
-            <div className="navbar-logo-sub">Clinical Decision Support</div>
+            <div className="navbar-logo-sub">Advanced X-Ray Analysis</div>
           </div>
         </Link>
         <div className="navbar-links">

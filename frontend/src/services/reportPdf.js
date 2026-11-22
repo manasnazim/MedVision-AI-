@@ -1,7 +1,7 @@
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 
-const DISCLAIMER = 'Medvision AI uses advanced AI algorithms for educational and research purposes. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the guidance of a qualified healthcare provider with any questions regarding a medical condition.'
+const DISCLAIMER = 'Medvision AI uses advanced AI algorithms for educational and research purposes.\nIt is not a substitute for professional medical advice, diagnosis, or treatment.\nAlways seek the guidance of a qualified healthcare provider with any questions regarding a medical condition.'
 
 function addTextSection(pdf, title, text, state) {
   const pageWidth = pdf.internal.pageSize.getWidth()

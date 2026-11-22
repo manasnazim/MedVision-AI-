@@ -5,7 +5,7 @@ const features = [
   {
     icon: <ScanLine size={28} />,
     title: 'Fracture Localization',
-    description: 'YOLOv8-powered detection draws precise bounding boxes around fracture sites on X-ray images for accurate localization.'
+    description: 'YOLOv26-powered detection draws precise bounding boxes around fracture sites on X-ray images for accurate localization.'
   },
   {
     icon: <Brain size={28} />,
@@ -30,7 +30,7 @@ const features = [
   {
     icon: <ShieldCheck size={28} />,
     title: 'Privacy First',
-    description: 'All processing is ephemeral — no patient data is stored. Images are processed in-memory and immediately discarded except the logged in ones their previous records are saved and can only be acessed by them.'
+    description: 'Only the authorized user can access their uploaded X-ray images and generated reports, ensuring patient confidentiality.'
   }
 ]
 

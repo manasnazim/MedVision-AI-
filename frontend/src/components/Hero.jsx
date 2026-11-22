@@ -21,7 +21,7 @@ export default function Hero() {
             <span>Detection & Analysis</span>
           </h1>
           <p className="hero-description">
-            Advanced Clinical Decision Support System powered by deep learning.
+            Advanced X-Ray Analysis System powered by deep learning.
             Detect, localize, and classify bone fractures from X-ray images with
             automated dual-language diagnostic reports in English and Urdu.
           </p>
@@ -38,7 +38,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
             >
-              <span className="stat-value">98.2%</span>
+              <span className="stat-value">94.6%</span>
               <span className="stat-label">Detection Accuracy</span>
             </motion.div>
             <motion.div
@@ -56,7 +56,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
             >
-              <span className="stat-value">7+</span>
+              <span className="stat-value">4+</span>
               <span className="stat-label">Fracture Types</span>
             </motion.div>
           </div>
