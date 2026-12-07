@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Activity, ChevronDown, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../context/useAuth'
 
@@ -21,9 +21,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="navbar-content container">
         <Link to="/" className="navbar-logo">
-          <div className="navbar-logo-icon">
-            <Activity size={22} color="#0a0f1e" />
-          </div>
+          <img className="navbar-logo-icon" src="/medvision-mark.svg" alt="" aria-hidden="true" />
           <div>
             <div className="navbar-logo-text">MedVision AI</div>
             <div className="navbar-logo-sub">Advanced X-Ray Analysis</div>

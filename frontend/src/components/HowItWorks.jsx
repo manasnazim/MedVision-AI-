@@ -12,7 +12,7 @@ const steps = [
     number: '02',
     icon: <Cpu size={24} />,
     title: 'AI Detection & Localization',
-    description: 'Our YOLOv26 model scans the X-ray in real-time, detecting fracture regions and drawing precise bounding boxes around them.'
+    description: 'Our YOLO 26 model scans the X-ray in real time, detecting fracture regions and drawing precise bounding boxes around them.'
   },
   {
     number: '03',
@@ -37,7 +37,7 @@ export default function HowItWorks() {
           Workflow
         </div>
         <h2 className="section-title">How It <span className="gradient-text">Works</span></h2>
-        <p className="section-subtitle">From upload to diagnosis in under 3 seconds — a seamless four-step process.</p>
+        <p className="section-subtitle">A guided four-step workflow from X-ray upload to diagnostic report.</p>
       </div>
       <div className="steps-container container">
         {steps.map((step, index) => (

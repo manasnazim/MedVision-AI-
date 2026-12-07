@@ -5,12 +5,12 @@ const features = [
   {
     icon: <ScanLine size={28} />,
     title: 'Fracture Localization',
-    description: 'YOLOv26-powered detection draws precise bounding boxes around fracture sites on X-ray images for accurate localization.'
+    description: 'YOLO 26-powered detection draws precise bounding boxes around fracture sites on X-ray images for accurate localization.'
   },
   {
     icon: <Brain size={28} />,
     title: 'AI Classification',
-    description: 'Deep CNN model classifies fractures into sub-types including Comminuted, Spiral, Greenstick, Oblique, Transverse, and more.'
+    description: 'Fracture classes: Comminuted fracture, Greenstick fracture, Hairline fracture, Impacted fracture, Longitudinal fracture, and Oblique-Spiral fracture.'
   },
   {
     icon: <Languages size={28} />,

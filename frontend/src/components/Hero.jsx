@@ -38,7 +38,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
             >
-              <span className="stat-value">94.6%</span>
+              <span className="stat-value">94%</span>
               <span className="stat-label">Detection Accuracy</span>
             </motion.div>
             <motion.div
@@ -47,7 +47,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
             >
-              <span className="stat-value">&lt;3s</span>
+              <span className="stat-value">&gt;5s</span>
               <span className="stat-label">Processing Time</span>
             </motion.div>
             <motion.div
@@ -56,7 +56,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
             >
-              <span className="stat-value">4+</span>
+              <span className="stat-value">5+</span>
               <span className="stat-label">Fracture Types</span>
             </motion.div>
           </div>

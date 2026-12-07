@@ -15,7 +15,7 @@ import { createReportPdf } from '../services/reportPdf'
 const processingSteps = [
   'Uploading image...',
   'Preprocessing X-ray...',
-  'Running YOLOv8 detection...',
+  'Running YOLO 26 detection...',
   'Extracting fracture regions...',
   'Running CNN classification...',
   'Generating diagnostic report...',
@@ -102,6 +102,7 @@ export default function AnalysisDashboard() {
 
   const handleAnalyze = async () => {
     if (!file) return
+    let progressTimer
     setIsProcessing(true)
     setProgress(0)
     setCurrentStep(0)
@@ -114,14 +115,10 @@ export default function AnalysisDashboard() {
       const formData = new FormData()
       formData.append('image', file)
 
-      // Start progress animation and backend request in parallel
-      const progressPromise = (async () => {
-        for (let i = 0; i < processingSteps.length; i++) {
-          setCurrentStep(i)
-          setProgress(Math.round(((i + 1) / processingSteps.length) * 100))
-          await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 400))
-        }
-      })()
+      progressTimer = window.setInterval(() => {
+        setCurrentStep((step) => Math.min(step + 1, processingSteps.length - 2))
+        setProgress((value) => Math.min(value + 10, 90))
+      }, 1000)
 
       // Send POST request to the backend API
       const response = await fetch('http://localhost:5000/api/analyze', {
@@ -136,8 +133,8 @@ export default function AnalysisDashboard() {
       const data = await response.json()
       const { analysis, report } = normalizeAiResponse(data)
 
-      // Wait for progress animation to finish before showing results
-      await progressPromise
+      setCurrentStep(processingSteps.length - 1)
+      setProgress(100)
 
       // Scale bounding boxes based on image dimensions
       const completeAnalysis = async (boxes) => {
@@ -180,6 +177,8 @@ export default function AnalysisDashboard() {
       console.error('Error analyzing image:', error)
       alert(`Error: ${error.message}\n\nMake sure the backend server is running on http://localhost:5000`)
       setIsProcessing(false)
+    } finally {
+      window.clearInterval(progressTimer)
     }
   }
 
