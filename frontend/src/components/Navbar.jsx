@@ -29,44 +29,60 @@ export default function Navbar() {
             <div className="navbar-logo-sub">Advanced X-Ray Analysis</div>
           </div>
         </Link>
-        <div className="navbar-links">
-          <Link to="/">Home</Link>
-          <Link to="/analyze">Analyze</Link>
-          {!isDashboard && (
-            <Link to="/analyze" className="btn-primary" style={{ padding: '10px 24px', fontSize: '0.9rem' }}>
-              Start Analysis
-            </Link>
-          )}
-          {!user ? (
-            <Link to="/login" className="btn-primary navbar-login" style={{ padding: '10px 24px', fontSize: '0.9rem' }}>
-              Login
-            </Link>
-          ) : (
+        <div className="navbar-actions">
+          <div className="navbar-links">
+            <Link to="/">Home</Link>
+            <Link to="/analyze">Analyze</Link>
+            {!isDashboard && (
+              <Link to="/analyze" className="btn-primary" style={{ padding: '10px 24px', fontSize: '0.9rem' }}>
+                Start Analysis
+              </Link>
+            )}
+            {!user && (
+              <Link to="/login" className="btn-primary navbar-login" style={{ padding: '10px 24px', fontSize: '0.9rem' }}>
+                Login
+              </Link>
+            )}
+          </div>
+          {user && (
             <div className="user-menu">
-              <button className="user-menu-trigger" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
-                {user.photoURL ? <img src={user.photoURL} alt="Your profile" /> : <span>{initials}</span>}
+              <button
+                type="button"
+                className="user-menu-trigger"
+                onClick={() => {
+                  setMenuOpen(!menuOpen)
+                  setMobileMenuOpen(false)
+                }}
+                aria-label="Open account menu"
+                aria-expanded={menuOpen}
+                aria-controls="account-menu"
+              >
+                {user.photoURL ? <img src={user.photoURL} alt="" /> : <span>{initials}</span>}
                 <ChevronDown size={15} />
               </button>
               {menuOpen && (
-                <div className="user-menu-dropdown">
+                <div className="user-menu-dropdown" id="account-menu">
                   <Link to="/profile" onClick={() => setMenuOpen(false)}>Edit profile</Link>
                   <Link to="/records" onClick={() => setMenuOpen(false)}>Records</Link>
-                  <button onClick={handleLogout}><LogOut size={15} /> Logout</button>
+                  <button type="button" onClick={handleLogout}><LogOut size={15} /> Logout</button>
                 </div>
               )}
             </div>
           )}
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => {
+              setMobileMenuOpen(!mobileMenuOpen)
+              setMenuOpen(false)
+            }}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
-        <button
-          type="button"
-          className="mobile-menu-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
         {mobileMenuOpen && (
           <div className="mobile-nav-menu" id="mobile-navigation">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
@@ -76,16 +92,10 @@ export default function Navbar() {
                 Start Analysis
               </Link>
             )}
-            {!user ? (
+            {!user && (
               <Link to="/login" className="mobile-nav-primary" onClick={() => setMobileMenuOpen(false)}>
                 Login
               </Link>
-            ) : (
-              <>
-                <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>Edit profile</Link>
-                <Link to="/records" onClick={() => setMobileMenuOpen(false)}>Records</Link>
-                <button type="button" onClick={handleLogout}><LogOut size={16} /> Logout</button>
-              </>
             )}
           </div>
         )}
