@@ -22,6 +22,8 @@ const processingSteps = [
   'Analysis complete!'
 ]
 
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '')
+
 function normalizeAiResponse(data) {
   if (data.analysis && Array.isArray(data.analysis.detections)) {
     return {
@@ -121,7 +123,7 @@ export default function AnalysisDashboard() {
       }, 1000)
 
       // Send POST request to the backend API
-      const response = await fetch('http://localhost:5000/api/analyze', {
+      const response = await fetch(`${apiBaseUrl}/api/analyze`, {
         method: 'POST',
         body: formData
       })
