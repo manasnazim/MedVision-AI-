@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, Menu, UserRound, X } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../context/useAuth'
 
@@ -8,12 +8,14 @@ export default function Navbar() {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const isDashboard = location.pathname === '/analyze'
   const initials = user?.displayName?.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase() || <UserRound size={20} />
 
   const handleLogout = async () => {
     await logout()
     setMenuOpen(false)
+    setMobileMenuOpen(false)
     navigate('/')
   }
 
@@ -55,6 +57,38 @@ export default function Navbar() {
             </div>
           )}
         </div>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+        {mobileMenuOpen && (
+          <div className="mobile-nav-menu" id="mobile-navigation">
+            <Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+            <Link to="/analyze" onClick={() => setMobileMenuOpen(false)}>Analyze</Link>
+            {!isDashboard && (
+              <Link to="/analyze" className="mobile-nav-primary" onClick={() => setMobileMenuOpen(false)}>
+                Start Analysis
+              </Link>
+            )}
+            {!user ? (
+              <Link to="/login" className="mobile-nav-primary" onClick={() => setMobileMenuOpen(false)}>
+                Login
+              </Link>
+            ) : (
+              <>
+                <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>Edit profile</Link>
+                <Link to="/records" onClick={() => setMobileMenuOpen(false)}>Records</Link>
+                <button type="button" onClick={handleLogout}><LogOut size={16} /> Logout</button>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   )
